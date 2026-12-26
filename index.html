@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City lights</title>
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#0a0f1c; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d');
+const bg = document.createElement('canvas'), b = bg.getContext('2d');
+const r = Math.random;
+const cols = ['255,205,130','255,140,150','220,230,255','150,220,190','205,170,255'];
+let W, H, G, L, R = [], S = [], last = 0, wait = 0;
+
+// Draw the sky, moon and city once
+function setup(){
+  W = c.width = bg.width = innerWidth;
+  H = c.height = bg.height = innerHeight;
+  G = H * 0.74;
+  L = [];
+
+  b.fillStyle = '#0a0f1c';
+  b.fillRect(0, 0, W, H);
+  for (let i = 0; i < W/6; i++) {
+    b.fillStyle = `rgba(230,235,255,${r()*0.5})`;
+    b.fillRect(r()*W, r()*H*0.5, 1, 1);
+  }
+
+  // small crescent moon
+  b.fillStyle = '#f3ecd2';
+  b.beginPath(); b.arc(W*0.85, H*0.13, 15, 0, 7); b.fill();
+  b.fillStyle = '#0a0f1c';
+  b.beginPath(); b.arc(W*0.85 - 7, H*0.13 - 5, 14, 0, 7); b.fill();
+
+  [['#141b2b', 0.27, 0.16], ['#070a12', 0.17, 0.22]].forEach(([col, tall, chance]) => {
+    for (let x = 0; x < W;) {
+      const w = 10 + r()*24;
+      const mid = 1 - Math.abs(x - W/2)/W;
+      const h = 12 + r()*H*tall*mid;
+      b.fillStyle = col;
+      b.fillRect(x, G - h, w, h);
+      for (let a = x + 2; a < x + w - 2; a += 4)
+        for (let y = G - h + 3; y < G - 2; y += 5)
+          if (r()
